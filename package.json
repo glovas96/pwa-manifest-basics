@@ -1,0 +1,11 @@
+{
+  "name": "pwa-manifest-basics",
+  "private": true,
+  "scripts": {
+    "icons": "python3 scripts/make-icons.py",
+    "prestart": "npm run icons",
+    "start": "npx --yes serve public -p 8080",
+    "prebuild": "npm run icons",
+    "build": "node -e \"require('fs').mkdirSync('dist',{recursive:true})\" && cp -R public/* dist/"
+  }
+}
